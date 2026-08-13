@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Basic Tags -->
+    <title>FORNIZ GADGETS | Sustainable Eco-Friendly Gadgets & Accessories</title>
+    <meta name="description" content="Explore LuminaTech's eco-friendly tech accessories, bamboo wireless chargers, solar power banks, and sustainable bluetooth speakers in the Philippines.">
+    <meta name="keywords" content="eco tech, sustainable gadgets, wireless charger, solar power bank, empowerment technology">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .cart-icon {
+            position: relative;
+            background: #f1f5f9;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            margin-left: 4px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 5rem 1rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Section Global Styles */
+        .section {
+            padding: 4rem 1rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* About Us Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .about-card h3 {
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 3rem;
+        }
+
+        .product-details {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Testimonials Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .map-placeholder {
+            background: #e2e8f0;
+            border-radius: 8px;
+            height: 100%;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            border: 1px dashed #cbd5e1;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Interactive AI Chatbot Widget */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1001;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            width: 320px;
+            height: 420px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 1rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 0.8rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .msg {
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            max-width: 85%;
+        }
+
+        .msg-bot {
+            background: #f1f5f9;
+            align-self: flex-start;
+            color: var(--text-dark);
+        }
+
+        .msg-user {
+            background: var(--accent);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid var(--border);
+            padding: 0.5rem;
+            gap: 0.4rem;
+        }
+
+        .chat-input-area input {
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            padding: 2rem 1rem;
+            text-align: center;
+            font-size: 0.88rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">⚡BAYNOSA FASHION<span>SHOP</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+				<li><a href="#contact">Cart</a></li>
+				<li><a href="#contact">Reviews</a></li>
+            </ul>
+            <div class="cart-icon" onclick="openCart()">
+                🛒 Cart <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Smarter Gadgets for a Cleaner Tomorrow</h1>
+            <p>Empower your daily digital life with sustainable, solar-powered, and biodegradable tech accessories crafted for innovation.</p>
+            <a href="#products" class="btn btn-primary">Explore Products</a>
+        </div>
+    </section>
+    <!-- About Us Section -->
+    <section id="about" class="section">
+        <h2 class="section-title">About LuminaTech</h2>
+        <p class="section-subtitle">Grade 12 Empowerment Technology Performance Task Initiative</p>
+
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Our Mission</h3>
+                <p>To deliver modern e-commerce solutions and eco-friendly technology accessories that minimize electronic waste without compromising performance or aesthetics.</p>
+            </div>
+            <div class="about-card">
+                <h3>Our Vision</h3>
+                <p>To pioneer sustainable consumer electronics in the Philippines through creative no-code web platforms and artificial intelligence integration.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products / E-Commerce Section -->
+    <section id="products" class="section">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-subtitle">Choose from our flagship eco-friendly accessories</p>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-img">🪵</div>
+                <div class="product-details">
+                    <div class="product-title">Bamboo Fast Wireless Charger</div>
+                    <div class="product-desc">15W rapid wireless charging pad crafted from 100% natural sustainably harvested bamboo wood.</div>
+                    <div class="product-bottom">
+                        <div class="product-price">₱899</div>
+                        <button class="btn btn-primary" onclick="addToCart('Bamboo Fast Wireless Charger', 899)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-img">☀️</div>
+                <div class="product-details">
+                    <div class="product-title">Solar-Powered 10k Power Bank</div>
+                    <div class="product-desc">Heavy-duty 10,000mAh portable charger equipped with built-in solar panels for emergency outdoor power.</div>
+                    <div class="product-bottom">
+                        <div class="product-price">₱1,299</div>
+                        <button class="btn btn-primary" onclick="addToCart('Solar Power Bank', 1299)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-img">🔊</div>
+                <div class="product-details">
+                    <div class="product-title">Recycled Ocean Plastic Speaker</div>
+                    <div class="product-desc">Waterproof Bluetooth speaker engineered using 80% recycled ocean-bound plastics with crisp bass sound.</div>
+                    <div class="product-bottom">
+                        <div class="product-price">₱1,599</div>
+                        <button class="btn btn-primary" onclick="addToCart('Ocean Plastic Speaker', 1599)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" style="background-color: #f1f5f9; max-width: 100%; border-y: 1px solid var(--border);">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="section-title">Customer Reviews</h2>
+            <p class="section-subtitle">What our early adopters say about LuminaTech</p>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The bamboo charger looks stunning on my study desk! Extremely fast wireless charging."</p>
+                    <small>— Maria C., Manila</small>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Brought the solar power bank for camping in Tanay. Worked like a charm under direct sunlight!"</p>
+                    <small>— Juan D., Quezon City</small>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Super easy ordering process and awesome AI customer support chatbot."</p>
+                    <small>— Alex P., Davao</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Have questions? Send us a message or find our flagship hub</p>
+
+        <div class="contact-container">
+            <form onsubmit="handleFormSubmit(event)">
+                <input type="text" placeholder="Your Full Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <select>
+                    <option>General Inquiry</option>
+                    <option>Order Status Support</option>
+                    <option>Partnership Request</option>
+                </select>
+                <textarea rows="4" placeholder="How can we help you?" required></textarea>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+
+            <div class="map-placeholder">
+                <p>📍 <strong>LuminaTech Office & Hub</strong></p>
+                <p>123 Innovation Avenue, Cyberzone, Metro Manila, Philippines</p>
+                <small style="margin-top: 10px; color: var(--accent);">[ Interactive Google Map Embedded Here ]</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating AI Chatbot Assistant -->
+    <div class="chatbot-toggle" onclick="toggleChat()">🤖</div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>Lumina AI Assistant</span>
+            <span style="cursor: pointer;" onclick="toggleChat()">✕</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg msg-bot">Mabuhay! I am Lumina AI. How can I help you today? You can ask about "shipping", "payment", or "products"!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="handleChatKey(event)">
+            <button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" onclick="sendChatMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 1rem; color: var(--primary);">Your Shopping Cart</h3>
+            <div id="cartItemsList" style="margin-bottom: 1rem; font-size: 0.9rem;">No items in cart.</div>
+            <div style="font-weight: 800; font-size: 1.1rem; margin-bottom: 1.5rem;" id="cartTotal">Total: ₱0</div>
+            
+            <div style="margin-bottom: 1rem;">
+                <label style="font-size: 0.85rem; font-weight: 600;">Payment Gateway Option:</label>
+                <select id="paymentGateway">
+                    <option>GCash (E-Wallet Simulation)</option>
+                    <option>Cash on Delivery (COD)</option>
+                    <option>PayPal / Credit Card</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                <button class="btn" style="background: #cbd5e1;" onclick="closeCart()">Close</button>
+                <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 LuminaTech. Grade 12 Empowerment Technology Performance Task Project.</p>
+        <p style="font-size: 0.75rem; margin-top: 0.4rem; color: #64748b;">Built with No-Code Principles & AI Integration Standards.</p>
+    </footer>
+
+    <!-- JavaScript Functions -->
+    <script>
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            document.getElementById('cartCount').innerText = cart.length;
+            alert(name + " has been added to your cart!");
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                list.innerHTML = "<p style='color: var(--text-muted);'>Your cart is currently empty.</p>";
+                totalEl.innerText = "Total: ₱0";
+            } else {
+                let html = "<ul style='padding-left: 1.2rem;'>";
+                let total = 0;
+                cart.forEach((item) => {
+                    html += `<li>${item.name} - <strong>₱${item.price.toLocaleString()}</strong></li>`;
+                    total += item.price;
+                });
+                html += "</ul>";
+                list.innerHTML = html;
+                totalEl.innerText = `Total: ₱${total.toLocaleString()}`;
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            const gateway = document.getElementById('paymentGateway').value;
+            alert(`Order placed successfully via ${gateway}! Thank you for shopping with LuminaTech.`);
+            cart = [];
+            document.getElementById('cartCount').innerText = '0';
+            closeCart();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert("Thank you for reaching out! The LuminaTech team will get back to you shortly.");
+            e.target.reset();
+        }
+
+        /* AI Chatbot Functions */
+        function toggleChat() {
+            const chat = document.getElementById('chatWindow');
+            chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const msgContainer = document.getElementById('chatMessages');
+
+            // User Message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'msg msg-user';
+            userMsg.innerText = text;
+            msgContainer.appendChild(userMsg);
+
+            input.value = '';
+
+            // AI Automated Reply Logic
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'msg msg-bot';
+
+                const lower = text.toLowerCase();
+                if (lower.includes('ship') || lower.includes('delivery')) {
+                    botMsg.innerText = "We offer nationwide shipping via J&T Express and Flash Express! Orders arrive in 2–4 business days.";
+                } else if (lower.includes('pay') || lower.includes('gcash')) {
+                    botMsg.innerText = "We accept GCash, Maya, PayPal, and Cash on Delivery (COD) for all items!";
+                } else if (lower.includes('product') || lower.includes('item')) {
+                    botMsg.innerText = "We currently feature Bamboo Wireless Chargers (₱899), Solar Power Banks (₱1,299), and Ocean Plastic Speakers (₱1,599).";
+                } else {
+                    botMsg.innerText = "Thank you for asking! For more specific information, please leave us a message in the Contact Us section below.";
+                }
+
+                msgContainer.appendChild(botMsg);
+                msgContainer.scrollTop = msgContainer.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
